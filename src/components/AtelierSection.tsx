@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Eraser, Play, Pause, RotateCcw, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Eraser, Play, Pause, Sparkles, Gamepad2 } from 'lucide-react';
+import { MinecraftRealm } from './MinecraftRealm';
 
 /** 01. FINE ARTS — Interactive Sumi-e / Minimal Ink Sketchpad */
 function InkSketchPanel() {
@@ -297,124 +298,47 @@ function UlquiorraMangaPanel() {
   );
 }
 
-/** 03. MINECRAFT — Interactive Isometric Voxel Micro-Builder */
-type BlockType = 0 | 1 | 2 | 3; // 0 empty, 1 obsidian, 2 quartz, 3 emerald
-
-const INITIAL_VOXELS: BlockType[][] = [
-  [0, 1, 1, 0, 0],
-  [1, 2, 3, 1, 0],
-  [1, 3, 2, 1, 0],
-  [0, 1, 1, 2, 1],
-  [0, 0, 0, 1, 0],
-];
-
-const BLOCK_STYLES: Record<Exclude<BlockType, 0>, { top: string; left: string; right: string }> = {
-  1: { top: '#242D38', left: '#121820', right: '#1A222C' }, // Obsidian
-  2: { top: '#F2F1EC', left: '#ABA9A1', right: '#CECCC3' }, // Quartz Bone
-  3: { top: '#10E5A1', left: '#098B62', right: '#0DB882' }, // Emerald Ore
-};
-
-function VoxelBuilderPanel() {
-  const [grid, setGrid] = useState<BlockType[][]>(INITIAL_VOXELS);
-
-  const cycleCell = (r: number, c: number) => {
-    setGrid((prev) =>
-      prev.map((row, ri) =>
-        row.map((val, ci) => (ri === r && ci === c ? (((val + 1) % 4) as BlockType) : val))
-      )
-    );
-  };
-
-  const resetGrid = () => setGrid(INITIAL_VOXELS);
-
-  // Isometric projection helper
-  const tileW = 30;
-  const tileH = 15;
-  const originX = 180;
-  const originY = 58;
-
+/** 03. MINECRAFT — Playable 3D Voxel Island & Fullscreen Sandbox */
+function MinecraftRealmPanel({
+  isFullscreen,
+  onLaunchFullscreen,
+}: {
+  isFullscreen: boolean;
+  onLaunchFullscreen: () => void;
+}) {
   return (
     <div className="flex h-full flex-col justify-between border border-white/12 bg-[#0E1217]/75 p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <span className="font-mono text-[10px] tracking-[0.24em] text-[#10E5A1] uppercase">
-            PANEL 03 // MINECRAFT
+            PANEL 03 // MINECRAFT · PLAYABLE 3D
           </span>
           <h3 className="mt-1.5 font-display text-2xl font-bold text-[#F2F1EC]">
-            Voxel Architecture
+            Voxel Sandbox Realm
           </h3>
         </div>
         <button
           type="button"
-          onClick={resetGrid}
-          title="Reset Voxel Grid"
-          className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-[#8E969D] uppercase hover:border-[#F2F1EC] hover:text-[#F2F1EC]"
+          onClick={onLaunchFullscreen}
+          className="inline-flex items-center gap-1.5 border border-[#10E5A1]/60 bg-[#10E5A1]/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-[#10E5A1] uppercase transition-colors hover:bg-[#10E5A1] hover:text-[#07090B]"
         >
-          <RotateCcw className="h-3 w-3" />
-          <span>Reset</span>
+          <Gamepad2 className="h-3 w-3" />
+          <span>Full Screen</span>
         </button>
       </div>
 
-      <div className="relative my-5 flex h-56 w-full items-center justify-center overflow-hidden border border-white/10 bg-[#07090B]">
-        <svg viewBox="0 0 360 215" className="h-full w-full">
-          {grid.map((row, r) =>
-            row.map((cell, c) => {
-              const cx = originX + (c - r) * tileW;
-              const cy = originY + (c + r) * tileH;
-              const h = cell === 3 ? 28 : cell === 2 ? 22 : 16;
-
-              return (
-                <g
-                  key={`${r}-${c}`}
-                  onClick={() => cycleCell(r, c)}
-                  className="cursor-pointer transition-opacity hover:opacity-90"
-                >
-                  {/* Base grid diamond */}
-                  <polygon
-                    points={`${cx},${cy} ${cx + tileW},${cy + tileH} ${cx},${cy + tileH * 2} ${cx - tileW},${cy + tileH}`}
-                    fill="rgba(255,255,255,0.02)"
-                    stroke="rgba(242,241,236,0.14)"
-                    strokeWidth="1"
-                  />
-                  {/* Extruded Voxel Cube */}
-                  {cell !== 0 && (
-                    <g>
-                      {/* Top face */}
-                      <polygon
-                        points={`${cx},${cy - h} ${cx + tileW},${cy + tileH - h} ${cx},${cy + tileH * 2 - h} ${cx - tileW},${cy + tileH - h}`}
-                        fill={BLOCK_STYLES[cell].top}
-                        stroke="rgba(7,9,11,0.5)"
-                        strokeWidth="0.8"
-                      />
-                      {/* Left face */}
-                      <polygon
-                        points={`${cx - tileW},${cy + tileH - h} ${cx},${cy + tileH * 2 - h} ${cx},${cy + tileH * 2} ${cx - tileW},${cy + tileH}`}
-                        fill={BLOCK_STYLES[cell].left}
-                        stroke="rgba(7,9,11,0.5)"
-                        strokeWidth="0.8"
-                      />
-                      {/* Right face */}
-                      <polygon
-                        points={`${cx + tileW},${cy + tileH - h} ${cx},${cy + tileH * 2 - h} ${cx},${cy + tileH * 2} ${cx + tileW},${cy + tileH}`}
-                        fill={BLOCK_STYLES[cell].right}
-                        stroke="rgba(7,9,11,0.5)"
-                        strokeWidth="0.8"
-                      />
-                    </g>
-                  )}
-                </g>
-              );
-            })
-          )}
-        </svg>
-
-        <div className="pointer-events-none absolute bottom-3 left-3 font-mono text-[10px] tracking-[0.18em] text-[#8E969D]/80 uppercase">
-          Click tiles · Obsidian / Quartz / Emerald
-        </div>
+      <div className="relative my-5 h-56 w-full overflow-hidden">
+        {!isFullscreen ? (
+          <MinecraftRealm onRequestFullscreen={onLaunchFullscreen} />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center border border-white/10 bg-[#07090B] font-mono text-[11px] tracking-[0.2em] text-[#10E5A1] uppercase">
+            Realm Active in Fullscreen
+          </div>
+        )}
       </div>
 
       <p className="text-xs leading-relaxed text-[#8E969D]">
-        Systems thinking meets sandbox creativity — turning simple modular blocks into resilient worlds, redstone logic, and clean software architecture.
+        Real playable <span className="text-[#F2F1EC]">Minecraft</span> right in the browser — orbit, mine, and build with classic pixel blocks, an Obsidian Portal, and <span className="text-[#F2F1EC]">WASD first-person walk</span> mode in fullscreen.
       </p>
     </div>
   );
@@ -548,6 +472,8 @@ function SlicerPanel() {
 }
 
 export function AtelierSection() {
+  const [realmFullscreen, setRealmFullscreen] = useState(false);
+
   return (
     <section id="atelier" className="relative border-b border-white/10 py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -564,7 +490,7 @@ export function AtelierSection() {
             </h2>
           </div>
           <p className="max-w-md font-mono text-xs leading-relaxed text-[#8E969D]">
-            Four personal obsessions distilled into interactive gallery panels — fine arts, Bleach manga aesthetics, voxel worlds, and additive manufacturing.
+            Four personal obsessions distilled into interactive gallery panels — fine arts, Bleach manga aesthetics, a playable Minecraft realm, and additive manufacturing.
           </p>
         </div>
 
@@ -578,10 +504,31 @@ export function AtelierSection() {
         >
           <InkSketchPanel />
           <UlquiorraMangaPanel />
-          <VoxelBuilderPanel />
+          <MinecraftRealmPanel
+            isFullscreen={realmFullscreen}
+            onLaunchFullscreen={() => setRealmFullscreen(true)}
+          />
           <SlicerPanel />
         </motion.div>
       </div>
+
+      {/* Fullscreen Playable Minecraft Sandbox Modal */}
+      <AnimatePresence>
+        {realmFullscreen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[95]"
+          >
+            <MinecraftRealm
+              fullscreen
+              onCloseFullscreen={() => setRealmFullscreen(false)}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
