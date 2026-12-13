@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-void: #07090B;
+  --color-ink: #0E1217;
+  --color-obsidian: #141920;
+  --color-bone: #F2F1EC;
+  --color-ash: #8E969D;
+  --color-cero: #10E5A1;
+  --color-cero-dim: #0B9E6F;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #07090B;
+    color: #F2F1EC;
+    font-family: "Space Grotesk", sans-serif;
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #07090B;
+    color: #F2F1EC;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  ::selection {
+    background: #10E5A1;
+    color: #07090B;
+  }
+}
+
+/* Custom ultra-minimal scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #07090B;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 241, 236, 0.16);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10E5A1;
+}
+
+/* Subtle organic ink/paper grain overlay */
+.ink-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* 3D Printer Build-Plate Blueprint Grid Overlay */
+.buildplate-grid {
+  background-size: 48px 48px, 240px 240px;
+  background-image:
+    linear-gradient(to right, rgba(16, 229, 161, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 229, 161, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(16, 229, 161, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 229, 161, 0.11) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+}
+
+/* Manga halftone screentone dot pattern */
+.manga-screentone {
+  background-image: radial-gradient(rgba(242, 241, 236, 0.16) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+.manga-screentone-emerald {
+  background-image: radial-gradient(rgba(16, 229, 161, 0.28) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Crisp editorial hairlines */
+.hairline {
+  border-color: rgba(242, 241, 236, 0.11);
+}
+
+/* Vertical Japanese-style editorial text */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Subtle emerald Cero glow */
+.cero-glow {
+  text-shadow: 0 0 28px rgba(16, 229, 161, 0.45);
+}
+
+/* Custom range slider for 3D Slicer */
+input[type="range"].slicer-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].slicer-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(242, 241, 236, 0.16);
+}
+input[type="range"].slicer-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  background: #10E5A1;
+  border: 2px solid #07090B;
+  box-shadow: 0 0 12px rgba(16, 229, 161, 0.65);
+}
+input[type="range"].slicer-range::-moz-range-track {
+  height: 2px;
+  background: rgba(242, 241, 236, 0.16);
+}
+input[type="range"].slicer-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #10E5A1;
+  border: 2px solid #07090B;
+  border-radius: 0;
+  box-shadow: 0 0 12px rgba(16, 229, 161, 0.65);
+}
+
+/* Hide default cursor on desktop only when custom cursor is active */
+@media (pointer: fine) {
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled a,
+  body.custom-cursor-enabled button {
+    cursor: none;
+  }
+}
