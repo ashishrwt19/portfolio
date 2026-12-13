@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion';
 import { PROFILE } from '../data/profile';
+import { BlockSlot, PixelIcon, type PixelIconName } from '../utils/minecraftIcons';
+
+const METRIC_ICONS: PixelIconName[] = ['obsidian', 'crafting', 'emerald', 'lantern'];
 
 export function AboutSection() {
   return (
@@ -13,11 +16,12 @@ export function AboutSection() {
           <div className="flex items-center gap-3 font-mono text-xs tracking-[0.24em] text-[#8E969D] uppercase">
             <span className="text-[#10E5A1]">01</span>
             <span>/</span>
-            <span>Philosophy & Background</span>
+            <span>Lore & Philosophy</span>
           </div>
-          <span className="hidden font-mono text-[11px] tracking-[0.22em] text-[#8E969D]/60 uppercase sm:inline">
-            THE INTERSECTION
-          </span>
+          <div className="hidden items-center gap-2.5 font-mono text-[10px] tracking-[0.22em] text-[#8E969D]/80 uppercase sm:flex">
+            <PixelIcon name="book" className="h-3.5 w-3.5" />
+            <span>GAMEMODE: LEAD + CREATIVE</span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -33,7 +37,7 @@ export function AboutSection() {
               {PROFILE.about.heading}
             </h2>
             <p className="mt-6 font-serif text-xl italic text-[#10E5A1]/90 md:text-2xl">
-              “Whether sketching ink contrast, slicing a 3D print layer by layer, or owning a SaaS module — precision lives in the details.”
+              “Whether placing obsidian blocks in a world, slicing a 3D print layer by layer, or owning a SaaS module — precision lives in the details.”
             </p>
           </motion.div>
 
@@ -56,7 +60,7 @@ export function AboutSection() {
                 (badge) => (
                   <span
                     key={badge}
-                    className="border border-white/12 bg-white/[0.02] px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-[#F2F1EC]/85"
+                    className="mc-block-frame border border-white/12 bg-white/[0.02] px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-[#F2F1EC]/85"
                   >
                     {badge}
                   </span>
@@ -66,8 +70,8 @@ export function AboutSection() {
           </motion.div>
         </div>
 
-        {/* Minimal Metrics Hairline Grid */}
-        <div className="mt-20 grid grid-cols-2 border-t border-white/10 md:grid-cols-4">
+        {/* Minimal Block-Pedestal Metrics Grid */}
+        <div className="mt-20 grid grid-cols-2 border-l border-t border-white/10 md:grid-cols-4">
           {PROFILE.about.metrics.map((metric, idx) => (
             <motion.div
               key={metric.label}
@@ -75,12 +79,19 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className="border-b border-r border-white/10 px-5 py-7 last:border-r-0 [&:nth-child(2n)]:border-r-0 md:[&:nth-child(2n)]:border-r md:last:border-r-0"
+              className="mc-enchant-glint group relative overflow-hidden border-b border-r border-white/10 bg-[#0B0F15]/60 px-5 py-7 transition-colors hover:bg-[#0E131B]"
             >
-              <div className="font-display text-3xl font-bold tracking-tight text-[#F2F1EC] md:text-4xl">
-                {metric.value}
+              <div className="flex items-start justify-between gap-3">
+                <div className="font-display text-3xl font-bold tracking-tight text-[#F2F1EC] md:text-4xl">
+                  {metric.value}
+                </div>
+                <BlockSlot className="h-9 w-9 shrink-0 group-hover:border-[#10E5A1]/60">
+                  <div className="mc-item-bob" style={{ animationDelay: `${idx * 0.45}s` }}>
+                    <PixelIcon name={METRIC_ICONS[idx]} className="h-5 w-5" />
+                  </div>
+                </BlockSlot>
               </div>
-              <div className="mt-2 font-mono text-[11px] tracking-[0.18em] text-[#8E969D] uppercase">
+              <div className="mt-3 font-mono text-[11px] tracking-[0.18em] text-[#8E969D] uppercase">
                 {metric.label}
               </div>
             </motion.div>

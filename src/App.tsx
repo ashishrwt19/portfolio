@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
@@ -10,10 +10,40 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { CraftSection } from './components/CraftSection';
 import { AtelierSection } from './components/AtelierSection';
 import { ContactSection } from './components/ContactSection';
+import { MinecraftHotbarNav } from './components/MinecraftHotbarNav';
+import {
+  AdvancementToast,
+  type AdvancementNotification,
+} from './components/AdvancementToast';
+import type { PixelIconName } from './utils/minecraftIcons';
 
 export default function App() {
   const [ready, setReady] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
+  const [toast, setToast] = useState<AdvancementNotification | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const triggerAdvancement = useCallback(
+    (eyebrow: string, title: string, icon: PixelIconName) => {
+      if (toastTimerRef.current) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      setToast({ id: Date.now(), eyebrow, title, icon });
+      toastTimerRef.current = window.setTimeout(() => {
+        setToast(null);
+      }, 3400);
+    },
+    []
+  );
+
+  // Subtle biome-entry advancement toast once preloader finishes
+  useEffect(() => {
+    if (!ready) return;
+    const t = window.setTimeout(() => {
+      triggerAdvancement('Biome Entered', 'Hueco Monolith · No. 04', 'obsidian');
+    }, 600);
+    return () => window.clearTimeout(t);
+  }, [ready, triggerAdvancement]);
 
   // Smooth inertia scroll via Lenis
   useEffect(() => {
@@ -59,6 +89,16 @@ export default function App() {
       {/* Custom Precision Cursor */}
       <CustomCursor />
 
+      {/* Minecraft Advancement Notification Toast */}
+      <AdvancementToast toast={toast} />
+
+      {/* Persistent Floating Hueco-Minecraft Hotbar + XP Scroll Bar */}
+      <MinecraftHotbarNav
+        onReachMaxLevel={() =>
+          triggerAdvancement('Advancement Made!', 'World Explorer · LVL 99', 'beacon')
+        }
+      />
+
       {/* Subtle Paper / Ink Micro-Grain Overlay */}
       <div className="ink-grain fixed inset-0 z-[60] opacity-70" aria-hidden="true" />
 
@@ -83,8 +123,12 @@ export default function App() {
         <AtelierSection />
       </main>
 
-      {/* Contact & Footer */}
-      <ContactSection />
+      {/* Contact Beacon & Footer */}
+      <ContactSection
+        onEmailCopied={() =>
+          triggerAdvancement('Advancement Made!', 'Signal Linked · Email Copied', 'emerald')
+        }
+      />
     </div>
   );
 }

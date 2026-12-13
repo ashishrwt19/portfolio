@@ -99,6 +99,56 @@
   text-shadow: 0 0 28px rgba(16, 229, 161, 0.45);
 }
 
+/* Hueco-Minecraft beveled obsidian block surface */
+.mc-block-frame {
+  box-shadow:
+    inset 1px 1px 0 rgba(242, 241, 236, 0.14),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.72);
+}
+
+/* Minecraft Enchantment Glint shimmer (Ulquiorra Cero Emerald variant) */
+@keyframes enchantSweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.mc-enchant-glint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16, 229, 161, 0.14),
+    rgba(242, 241, 236, 0.08),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-24deg);
+  pointer-events: none;
+}
+
+.mc-enchant-glint:hover::after {
+  animation: enchantSweep 0.85s ease-out;
+}
+
+/* Subtle floating bob for dropped-item block badges */
+@keyframes itemBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.mc-item-bob {
+  animation: itemBob 3.2s ease-in-out infinite;
+}
+
 /* Custom range slider for 3D Slicer */
 input[type="range"].slicer-range {
   -webkit-appearance: none;

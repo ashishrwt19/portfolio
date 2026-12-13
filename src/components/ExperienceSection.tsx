@@ -2,6 +2,9 @@ import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Award, GraduationCap } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import { PixelIcon, type PixelIconName } from '../utils/minecraftIcons';
+
+const CHAPTER_ICONS: PixelIconName[] = ['lantern', 'emerald', 'crafting', 'plank'];
 
 export function ExperienceSection() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -26,28 +29,28 @@ export function ExperienceSection() {
             <div className="mb-4 flex items-center gap-3 font-mono text-xs tracking-[0.24em] text-[#8E969D] uppercase">
               <span className="text-[#10E5A1]">03</span>
               <span>/</span>
-              <span>Career Chronicle</span>
+              <span>Advancement Tree · Career Chronicle</span>
             </div>
             <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F2F1EC] md:text-6xl">
               Experience Arc
             </h2>
           </div>
           <p className="max-w-sm font-mono text-xs leading-relaxed text-[#8E969D]">
-            From Trainee Engineer to Associate Lead & Product Owner — evolving across stacks and ownership layers.
+            From Trainee Engineer to Associate Lead & Product Owner — unlocking new stacks and ownership tiers chapter by chapter.
           </p>
         </div>
 
-        {/* Scroll-extruded Filament Timeline */}
-        <div ref={timelineRef} className="relative pl-6 md:pl-12">
-          {/* Static background rail */}
-          <div className="absolute bottom-0 left-[5px] top-0 w-[1px] bg-white/12 md:left-[11px]" />
-          {/* Animated glowing emerald filament rail */}
+        {/* Scroll-extruded Powered Emerald Redstone Circuit Timeline */}
+        <div ref={timelineRef} className="relative pl-12 md:pl-16">
+          {/* Static background circuit rail */}
+          <div className="absolute bottom-0 left-[17px] top-0 w-[2px] bg-white/12 md:left-[21px]" />
+          {/* Animated glowing Cero-Emerald circuit rail */}
           <motion.div
             style={{ scaleY: railScaleY, transformOrigin: 'top' }}
-            className="absolute bottom-0 left-[5px] top-0 w-[2px] bg-[#10E5A1] shadow-[0_0_12px_rgba(16,229,161,0.8)] md:left-[11px]"
+            className="absolute bottom-0 left-[17px] top-0 w-[2px] bg-[#10E5A1] shadow-[0_0_14px_rgba(16,229,161,0.9)] md:left-[21px]"
           />
 
-          <div className="space-y-14">
+          <div className="space-y-12">
             {PROFILE.experience.map((item, idx) => (
               <motion.div
                 key={`${item.company}-${item.chapter}`}
@@ -55,16 +58,21 @@ export function ExperienceSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-70px' }}
                 transition={{ duration: 0.65, delay: idx * 0.06 }}
-                className="relative grid grid-cols-1 gap-6 border border-white/10 bg-[#0E1217]/55 p-6 transition-colors duration-300 hover:border-white/25 md:grid-cols-12 md:p-8"
+                className="mc-block-frame relative grid grid-cols-1 gap-6 border border-white/10 bg-[#0E1217]/60 p-6 transition-colors duration-300 hover:border-[#10E5A1]/45 md:grid-cols-12 md:p-8"
               >
-                {/* Node dot */}
+                {/* Minecraft Advancement Node Frame on Rail */}
                 <div
-                  className={`absolute -left-[25px] top-8 h-3 w-3 border md:-left-[43px] ${
+                  className={`absolute -left-[48px] top-7 flex h-9 w-9 items-center justify-center border md:-left-[60px] md:h-11 md:w-11 ${
                     item.isCurrent
-                      ? 'border-[#10E5A1] bg-[#10E5A1] shadow-[0_0_14px_rgba(16,229,161,0.9)]'
-                      : 'border-white/40 bg-[#07090B]'
+                      ? 'border-[#10E5A1] bg-[#0A1612] shadow-[0_0_20px_rgba(16,229,161,0.55)]'
+                      : 'border-white/25 bg-[#0A0E14]'
                   }`}
-                />
+                >
+                  <PixelIcon
+                    name={CHAPTER_ICONS[idx] ?? 'obsidian'}
+                    className="h-5 w-5 md:h-6 md:w-6"
+                  />
+                </div>
 
                 {/* Left Chapter & Period */}
                 <div className="flex flex-col justify-between gap-2 md:col-span-4">
@@ -80,10 +88,14 @@ export function ExperienceSection() {
                       {item.company} · {item.location}
                     </div>
                   </div>
-                  {item.isCurrent && (
-                    <span className="mt-3 inline-flex w-fit items-center gap-2 border border-[#10E5A1]/40 bg-[#10E5A1]/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-[#10E5A1] uppercase">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#10E5A1]" />
-                      Current Role
+                  {item.isCurrent ? (
+                    <span className="mt-3 inline-flex w-fit items-center gap-2 border border-[#10E5A1]/50 bg-[#10E5A1]/12 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-[#10E5A1] uppercase">
+                      <span className="h-1.5 w-1.5 bg-[#10E5A1]" />
+                      Challenge Complete · Current
+                    </span>
+                  ) : (
+                    <span className="mt-3 inline-flex w-fit items-center gap-2 border border-white/10 bg-white/[0.02] px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-[#8E969D] uppercase">
+                      Advancement Unlocked
                     </span>
                   )}
                 </div>
@@ -102,7 +114,7 @@ export function ExperienceSection() {
                         key={i}
                         className="flex items-start gap-2.5 text-sm leading-relaxed text-[#F2F1EC]/80"
                       >
-                        <span className="mt-2 h-1 w-1 shrink-0 bg-[#10E5A1]" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#10E5A1]" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -132,7 +144,7 @@ export function ExperienceSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="flex items-start gap-4 border border-white/10 bg-[#0E1217]/40 p-6"
+              className="mc-block-frame flex items-start gap-4 border border-white/10 bg-[#0E1217]/50 p-6"
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-[#07090B] text-[#10E5A1]">
                 {idx === 0 ? (

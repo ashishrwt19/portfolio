@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, Box, Layers, Feather } from 'lucide-react';
 import { MonolithCanvas, type SculptureMode } from './MonolithCanvas';
+import { PixelIcon } from '../utils/minecraftIcons';
 import { PROFILE } from '../data/profile';
 
 interface HeroProps {
@@ -47,7 +48,7 @@ export function Hero({ ready }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden border-b border-white/10 pt-28 pb-8 md:pt-32 md:pb-10"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden border-b border-white/10 pt-28 pb-10 md:pt-32 md:pb-24"
     >
       {/* Interactive Three.js Sculpture */}
       <MonolithCanvas mode={mode} onZReadout={setZHeight} />
@@ -148,15 +149,16 @@ export function Hero({ ready }: HeroProps) {
           >
             <a
               href="#work"
-              className="group inline-flex items-center gap-3 border border-[#10E5A1] bg-[#10E5A1] px-6 py-3.5 font-mono text-xs font-medium tracking-[0.18em] text-[#07090B] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#10E5A1]"
+              className="mc-block-frame mc-enchant-glint group relative inline-flex items-center gap-3 overflow-hidden border border-[#10E5A1] bg-[#10E5A1] px-6 py-3.5 font-mono text-xs font-medium tracking-[0.18em] text-[#07090B] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#10E5A1]"
             >
-              <span>Selected Work</span>
+              <span>Inspect Builds</span>
               <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
             <a
               href="#atelier"
-              className="inline-flex items-center gap-3 border border-white/20 bg-[#0E1217]/70 px-6 py-3.5 font-mono text-xs tracking-[0.18em] text-[#F2F1EC] uppercase backdrop-blur-md transition-all duration-300 hover:border-[#F2F1EC]"
+              className="mc-block-frame group inline-flex items-center gap-3 border border-white/20 bg-[#0E1217]/80 px-6 py-3.5 font-mono text-xs tracking-[0.18em] text-[#F2F1EC] uppercase backdrop-blur-md transition-all duration-300 hover:border-[#10E5A1] hover:text-[#10E5A1]"
             >
+              <PixelIcon name="portal" className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               <span>Enter Atelier</span>
             </a>
           </motion.div>
@@ -207,10 +209,14 @@ export function Hero({ ready }: HeroProps) {
 
         {/* Live Technical Readout */}
         <div className="flex items-center gap-6 font-mono text-[11px] tracking-[0.18em] text-[#8E969D]">
-          <div className="hidden sm:block">
-            <span className="text-[#8E969D]/60">STATE: </span>
+          <div className="hidden lg:block">
+            <span className="text-[#8E969D]/60">BIOME: </span>
+            <span className="text-[#F2F1EC]">HUECO MUNDO</span>
+          </div>
+          <div className="hidden border-l border-white/15 pl-5 sm:block">
+            <span className="text-[#8E969D]/60">FORM: </span>
             <span className="text-[#F2F1EC]">
-              {MODES.find((m) => m.id === mode)?.caption}
+              {MODES.find((m) => m.id === mode)?.label}
             </span>
           </div>
           <div className="border-l border-white/15 pl-5">

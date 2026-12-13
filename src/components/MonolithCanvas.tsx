@@ -192,12 +192,46 @@ export function MonolithCanvas({ mode, onZReadout }: MonolithCanvasProps) {
       }
     }
 
+    // Procedural 16x16 crisp Minecraft chiseled obsidian/deepslate pixel texture for the monolith blocks
+    const texCanvas = document.createElement('canvas');
+    texCanvas.width = 16;
+    texCanvas.height = 16;
+    const tctx = texCanvas.getContext('2d')!;
+    tctx.imageSmoothingEnabled = false;
+    tctx.fillStyle = '#d4d8de';
+    tctx.fillRect(0, 0, 16, 16);
+    for (let y = 0; y < 16; y++) {
+      for (let x = 0; x < 16; x++) {
+        const isEdge = x === 0 || y === 0 || x === 15 || y === 15;
+        const isInnerBevel = x === 1 || y === 1;
+        const n = seededRandom(x * 17 + y * 31 + 7);
+        if (isEdge) {
+          tctx.fillStyle = '#5c6672';
+        } else if (isInnerBevel) {
+          tctx.fillStyle = '#ffffff';
+        } else if (n > 0.78) {
+          tctx.fillStyle = '#f2f4f7';
+        } else if (n < 0.25) {
+          tctx.fillStyle = '#9aa4b0';
+        } else {
+          tctx.fillStyle = '#ccd3dc';
+        }
+        tctx.fillRect(x, y, 1, 1);
+      }
+    }
+    const voxelBlockTex = new THREE.CanvasTexture(texCanvas);
+    voxelBlockTex.magFilter = THREE.NearestFilter;
+    voxelBlockTex.minFilter = THREE.NearestFilter;
+    voxelBlockTex.colorSpace = THREE.SRGBColorSpace;
+    voxelBlockTex.generateMipmaps = false;
+
     // InstancedMesh for all sculptural elements
     const boxGeo = new THREE.BoxGeometry(1, 1, 1);
     const boxMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.32,
-      metalness: 0.68,
+      map: voxelBlockTex,
+      roughness: 0.42,
+      metalness: 0.55,
     });
     const instancedMesh = new THREE.InstancedMesh(boxGeo, boxMat, INSTANCE_COUNT);
 
@@ -409,6 +443,7 @@ export function MonolithCanvas({ mode, onZReadout }: MonolithCanvasProps) {
 
       boxGeo.dispose();
       boxMat.dispose();
+      voxelBlockTex.dispose();
       coreRingGeo.dispose();
       coreRingMat.dispose();
       scanRingGeo.dispose();
