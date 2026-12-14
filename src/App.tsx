@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
-import { Navbar } from './components/Navbar';
+import { Navbar, type ThemeMode } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { WorkSection } from './components/WorkSection';
@@ -19,9 +19,26 @@ import type { PixelIconName } from './utils/minecraftIcons';
 
 export default function App() {
   const [ready, setReady] = useState(false);
-  const [showGrid, setShowGrid] = useState(false);
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      const saved = window.localStorage.getItem('hueco-theme');
+      return saved === 'paper' ? 'paper' : 'ink';
+    } catch {
+      return 'ink';
+    }
+  });
   const [toast, setToast] = useState<AdvancementNotification | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  // Sync theme attribute to <html> & persist preference
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem('hueco-theme', theme);
+    } catch {
+      // ignore storage restrictions
+    }
+  }, [theme]);
 
   const triggerAdvancement = useCallback(
     (eyebrow: string, title: string, icon: PixelIconName) => {
@@ -34,6 +51,19 @@ export default function App() {
       }, 3400);
     },
     []
+  );
+
+  const handleToggleTheme = useCallback(
+    (next: ThemeMode) => {
+      if (next === theme) return;
+      setTheme(next);
+      triggerAdvancement(
+        'Edition Switched',
+        next === 'paper' ? 'Paper Mode · Archival Sketchbook' : 'Ink Mode · Hueco Obsidian',
+        next === 'paper' ? 'book' : 'obsidian'
+      );
+    },
+    [theme, triggerAdvancement]
   );
 
   // Subtle biome-entry advancement toast once preloader finishes
@@ -82,12 +112,12 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#07090B] text-[#F2F1EC]">
+    <div className="theme-root relative min-h-screen bg-[#07090B] text-[#F2F1EC] transition-colors duration-400">
       {/* Quick 3D-Slicer Entrance Curtain */}
       <Preloader onComplete={() => setReady(true)} />
 
       {/* Custom Precision Cursor */}
-      <CustomCursor />
+      <CustomCursor theme={theme} />
 
       {/* Minecraft Advancement Notification Toast */}
       <AdvancementToast toast={toast} />
@@ -102,20 +132,12 @@ export default function App() {
       {/* Subtle Paper / Ink Micro-Grain Overlay */}
       <div className="ink-grain fixed inset-0 z-[60] opacity-70" aria-hidden="true" />
 
-      {/* Optional Toggleable 3D-Printer Build-Plate Blueprint Grid */}
-      {showGrid && (
-        <div
-          className="buildplate-grid pointer-events-none fixed inset-0 z-[55] opacity-90 transition-opacity duration-500"
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Fixed Navigation */}
-      <Navbar showGrid={showGrid} onToggleGrid={() => setShowGrid((v) => !v)} />
+      {/* Fixed Navigation with Ink / Paper Toggle */}
+      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
 
       {/* Main Editorial Flow */}
       <main>
-        <Hero ready={ready} />
+        <Hero ready={ready} theme={theme} />
         <AboutSection />
         <WorkSection />
         <ExperienceSection />

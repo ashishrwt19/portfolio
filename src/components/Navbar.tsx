@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Grid3X3, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Feather, Sun, Menu, X, ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
+export type ThemeMode = 'ink' | 'paper';
+
 interface NavbarProps {
-  showGrid: boolean;
-  onToggleGrid: () => void;
+  theme: ThemeMode;
+  onToggleTheme: (next: ThemeMode) => void;
 }
 
 const NAV_LINKS = [
@@ -16,7 +18,7 @@ const NAV_LINKS = [
   { label: 'Atelier', href: '#atelier' },
 ];
 
-export function Navbar({ showGrid, onToggleGrid }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -41,7 +43,7 @@ export function Navbar({ showGrid, onToggleGrid }: NavbarProps) {
             href="#top"
             className="group flex items-center gap-3 focus:outline-none"
           >
-            <div className="relative flex h-9 w-9 items-center justify-center border border-white/20 bg-[#0E1217] transition-colors duration-300 group-hover:border-[#10E5A1]">
+            <div className="mc-block-frame relative flex h-9 w-9 items-center justify-center border border-white/20 bg-[#0E1217] transition-colors duration-300 group-hover:border-[#10E5A1]">
               <span className="font-display text-sm font-bold tracking-wider text-[#F2F1EC]">
                 {PROFILE.monogram}
               </span>
@@ -74,25 +76,61 @@ export function Navbar({ showGrid, onToggleGrid }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Right actions */}
+          {/* Right actions: Ink / Paper Segmented Toggle + Connect CTA */}
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onToggleGrid}
-              title="Toggle 3D Printer Build-Plate Grid"
-              className={`hidden items-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase transition-all sm:inline-flex ${
-                showGrid
-                  ? 'border-[#10E5A1] bg-[#10E5A1]/10 text-[#10E5A1]'
-                  : 'border-white/15 bg-white/[0.02] text-[#8E969D] hover:border-white/35 hover:text-[#F2F1EC]'
-              }`}
+            <div
+              role="group"
+              aria-label="Color Theme Mode"
+              className="mc-block-frame inline-flex items-center border border-white/15 bg-[#0E1217]/80 p-0.5 backdrop-blur-md"
             >
-              <Grid3X3 className="h-3.5 w-3.5" />
-              <span>Bed {showGrid ? 'ON' : 'OFF'}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => onToggleTheme('ink')}
+                aria-pressed={theme === 'ink'}
+                title="Ink Mode (Hueco Dark)"
+                className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 font-mono text-[10px] tracking-[0.16em] uppercase transition-colors ${
+                  theme === 'ink'
+                    ? 'font-semibold text-[#07090B]'
+                    : 'text-[#8E969D] hover:text-[#F2F1EC]'
+                }`}
+              >
+                {theme === 'ink' && (
+                  <motion.span
+                    layoutId="theme-pill-bg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 bg-[#10E5A1]"
+                  />
+                )}
+                <Feather className="relative z-10 h-3 w-3" />
+                <span className="relative z-10">Ink</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onToggleTheme('paper')}
+                aria-pressed={theme === 'paper'}
+                title="Paper Mode (Archival Light)"
+                className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 font-mono text-[10px] tracking-[0.16em] uppercase transition-colors ${
+                  theme === 'paper'
+                    ? 'font-semibold text-[#07090B]'
+                    : 'text-[#8E969D] hover:text-[#F2F1EC]'
+                }`}
+              >
+                {theme === 'paper' && (
+                  <motion.span
+                    layoutId="theme-pill-bg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 bg-[#10E5A1]"
+                  />
+                )}
+                <Sun className="relative z-10 h-3 w-3" />
+                <span className="relative z-10">Paper</span>
+              </button>
+            </div>
 
             <a
               href="#contact"
-              className="group inline-flex items-center gap-1.5 border border-[#F2F1EC]/25 bg-[#F2F1EC] px-4 py-2 font-mono text-[11px] font-medium tracking-[0.14em] text-[#07090B] uppercase transition-all duration-300 hover:border-[#10E5A1] hover:bg-[#10E5A1]"
+              className="group hidden items-center gap-1.5 border border-[#F2F1EC]/25 bg-[#F2F1EC] px-4 py-2 font-mono text-[11px] font-medium tracking-[0.14em] text-[#07090B] uppercase transition-all duration-300 hover:border-[#10E5A1] hover:bg-[#10E5A1] sm:inline-flex"
             >
               <span>Connect</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -146,10 +184,10 @@ export function Navbar({ showGrid, onToggleGrid }: NavbarProps) {
               <span>{PROFILE.email}</span>
               <button
                 type="button"
-                onClick={onToggleGrid}
+                onClick={() => onToggleTheme(theme === 'ink' ? 'paper' : 'ink')}
                 className="border border-white/20 px-3 py-1 text-[10px] uppercase text-[#F2F1EC]"
               >
-                Grid: {showGrid ? 'ON' : 'OFF'}
+                Mode: {theme === 'ink' ? 'INK' : 'PAPER'}
               </button>
             </div>
           </motion.div>

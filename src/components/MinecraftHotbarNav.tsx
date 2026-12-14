@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { PixelIcon, type PixelIconName } from '../utils/minecraftIcons';
 
@@ -31,19 +31,23 @@ export function MinecraftHotbarNav({ onReachMaxLevel }: MinecraftHotbarNavProps)
   const [scrollPct, setScrollPct] = useState(0);
   const [hoveredSlot, setHoveredSlot] = useState<string | null>(null);
   const [hiddenByDialog, setHiddenByDialog] = useState(false);
+  const maxTriggeredRef = useRef(false);
+  const onReachMaxLevelRef = useRef(onReachMaxLevel);
+
+  useEffect(() => {
+    onReachMaxLevelRef.current = onReachMaxLevel;
+  }, [onReachMaxLevel]);
 
   // Track scroll progress for XP bar + active section scroll-spy
   useEffect(() => {
-    let maxTriggered = false;
-
     const handleScroll = () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
       setScrollPct(pct);
 
-      if (pct >= 0.96 && !maxTriggered) {
-        maxTriggered = true;
-        onReachMaxLevel?.();
+      if (pct >= 0.96 && !maxTriggeredRef.current) {
+        maxTriggeredRef.current = true;
+        onReachMaxLevelRef.current?.();
       }
 
       // Determine active section
@@ -61,7 +65,7 @@ export function MinecraftHotbarNav({ onReachMaxLevel }: MinecraftHotbarNavProps)
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [onReachMaxLevel]);
+  }, []);
 
   // Hide global hotbar whenever a fullscreen modal/drawer dialog is open
   useEffect(() => {
@@ -108,7 +112,7 @@ export function MinecraftHotbarNav({ onReachMaxLevel }: MinecraftHotbarNavProps)
       className="pointer-events-none fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 flex-col items-center gap-1.5 md:flex"
     >
       {/* Active / Hovered Item Tooltip + Live XP Level Row */}
-      <div className="flex w-full items-center justify-between px-1 font-mono text-[10px] tracking-[0.2em] uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+      <div className="flex w-full items-center justify-between border border-white/12 bg-[#07090B]/90 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.2em] uppercase backdrop-blur-md">
         <div className="flex items-center gap-1.5 text-[#F2F1EC]/95">
           <span className="text-[#10E5A1]">[{activeSlot.key}]</span>
           <span>{activeSlot.label}</span>

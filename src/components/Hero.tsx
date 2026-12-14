@@ -7,6 +7,7 @@ import { PROFILE } from '../data/profile';
 
 interface HeroProps {
   ready: boolean;
+  theme: 'ink' | 'paper';
 }
 
 const MODES: {
@@ -39,27 +40,36 @@ const MODES: {
   },
 ];
 
-export function Hero({ ready }: HeroProps) {
+export function Hero({ ready, theme }: HeroProps) {
   const [mode, setMode] = useState<SculptureMode>('voxel');
   const [zHeight, setZHeight] = useState(112.4);
 
   const easeCurve = [0.22, 1, 0.36, 1] as const;
+  const isPaper = theme === 'paper';
 
   return (
     <section
       id="top"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden border-b border-white/10 pt-28 pb-10 md:pt-32 md:pb-24"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden border-b border-white/10 pt-28 pb-10 md:pt-32 md:pb-32"
     >
       {/* Interactive Three.js Sculpture */}
-      <MonolithCanvas mode={mode} onZReadout={setZHeight} />
+      <MonolithCanvas mode={mode} theme={theme} onZReadout={setZHeight} />
 
       {/* Subtle directional vignette for razor-sharp typography readability */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07090B]/92 via-[#07090B]/55 to-transparent"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+          isPaper
+            ? 'bg-gradient-to-r from-[#F4F1E8]/92 via-[#F4F1E8]/55 to-transparent'
+            : 'bg-gradient-to-r from-[#07090B]/92 via-[#07090B]/55 to-transparent'
+        }`}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#07090B] to-transparent"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-44 ${
+          isPaper
+            ? 'bg-gradient-to-t from-[#F4F1E8] to-transparent'
+            : 'bg-gradient-to-t from-[#07090B] to-transparent'
+        }`}
         aria-hidden="true"
       />
 
@@ -114,7 +124,13 @@ export function Hero({ ready }: HeroProps) {
               transition={{ duration: 0.85, delay: 0.25, ease: easeCurve }}
               className="flex flex-wrap items-baseline gap-x-5"
             >
-              <span className="bg-gradient-to-b from-[#F2F1EC] via-[#C8CDD2] to-[#5E6770] bg-clip-text font-display text-[clamp(3.3rem,10vw,7.8rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-transparent">
+              <span
+                className={`bg-clip-text font-display text-[clamp(3.3rem,10vw,7.8rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-transparent ${
+                  isPaper
+                    ? 'bg-gradient-to-b from-[#0C1016] via-[#2F3946] to-[#6E7A88]'
+                    : 'bg-gradient-to-b from-[#F2F1EC] via-[#C8CDD2] to-[#5E6770]'
+                }`}
+              >
                 {PROFILE.hero.headlineBottom}
               </span>
               <span className="font-mono text-xs tracking-[0.3em] text-[#10E5A1] md:text-sm">

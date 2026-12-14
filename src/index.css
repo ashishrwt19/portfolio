@@ -20,12 +20,19 @@
     color-scheme: dark;
   }
 
+  html[data-theme="paper"] {
+    color-scheme: light;
+    background-color: #F4F1E8;
+    color: #0C1016;
+  }
+
   html {
     background-color: #07090B;
     color: #F2F1EC;
     font-family: "Space Grotesk", sans-serif;
     scroll-behavior: auto; /* Lenis handles smooth scroll */
     overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 
   body {
@@ -33,11 +40,22 @@
     color: #F2F1EC;
     overflow-x: hidden;
     position: relative;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  html[data-theme="paper"] body {
+    background-color: #F4F1E8;
+    color: #0C1016;
   }
 
   ::selection {
     background: #10E5A1;
     color: #07090B;
+  }
+
+  html[data-theme="paper"] ::selection {
+    background: #04875E;
+    color: #FAF8F3;
   }
 }
 
@@ -55,21 +73,25 @@
   background: #10E5A1;
 }
 
+html[data-theme="paper"] ::-webkit-scrollbar-track {
+  background: #EAE5D9;
+}
+html[data-theme="paper"] ::-webkit-scrollbar-thumb {
+  background: rgba(12, 16, 22, 0.22);
+}
+html[data-theme="paper"] ::-webkit-scrollbar-thumb:hover {
+  background: #04875E;
+}
+
 /* Subtle organic ink/paper grain overlay */
 .ink-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 
-/* 3D Printer Build-Plate Blueprint Grid Overlay */
-.buildplate-grid {
-  background-size: 48px 48px, 240px 240px;
-  background-image:
-    linear-gradient(to right, rgba(16, 229, 161, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 229, 161, 0.045) 1px, transparent 1px),
-    linear-gradient(to right, rgba(16, 229, 161, 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 229, 161, 0.11) 1px, transparent 1px);
-  background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+html[data-theme="paper"] .ink-grain {
+  opacity: 0.45;
+  mix-blend-mode: multiply;
 }
 
 /* Manga halftone screentone dot pattern */
@@ -104,6 +126,12 @@
   box-shadow:
     inset 1px 1px 0 rgba(242, 241, 236, 0.14),
     inset -2px -2px 0 rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme="paper"] .mc-block-frame {
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset -2px -2px 0 rgba(12, 16, 22, 0.12);
 }
 
 /* Minecraft Enchantment Glint shimmer (Ulquiorra Cero Emerald variant) */
@@ -190,4 +218,165 @@ input[type="range"].slicer-range::-moz-range-thumb {
   body.custom-cursor-enabled button {
     cursor: none;
   }
+}
+
+/* ============================================================================
+   ARCHIVAL PAPER MODE (Light / Manga Sketchbook Edition)
+   Cleanly adapts surfaces, ink typography, hairline rules, and deep archival
+   emerald accents while preserving dark framed art plates (.dark-plate,
+   #atelier interactive canvases, and the fullscreen Minecraft Realm).
+   ============================================================================ */
+
+html[data-theme="paper"] .theme-root {
+  background-color: #F4F1E8 !important;
+  color: #0C1016 !important;
+}
+
+/* Primary & secondary paper surfaces (excluding dark gallery stages & fullscreen game) */
+html[data-theme="paper"] .theme-root :is(
+  .bg-\[\#07090B\],
+  .bg-\[\#07090B\]\/98,
+  .bg-\[\#07090B\]\/90,
+  .bg-\[\#07090B\]\/88,
+  .bg-\[\#07090B\]\/85,
+  .bg-\[\#07090B\]\/80,
+  .bg-\[\#070A0F\]\/85
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  background-color: rgba(244, 241, 232, 0.94) !important;
+}
+
+html[data-theme="paper"] .theme-root :is(
+  .bg-\[\#0E1217\],
+  .bg-\[\#0E1217\]\/80,
+  .bg-\[\#0E1217\]\/75,
+  .bg-\[\#0E1217\]\/70,
+  .bg-\[\#0E1217\]\/60,
+  .bg-\[\#0E1217\]\/55,
+  .bg-\[\#0E1217\]\/50,
+  .bg-\[\#0E1217\]\/40,
+  .bg-\[\#0E1217\]\/35,
+  .bg-\[\#0B0F15\]\/60,
+  .bg-\[\#0A0E14\],
+  .bg-\[\#0A0E14\]\/95,
+  .bg-\[\#0A0E14\]\/90,
+  .bg-\[\#0A0D11\],
+  .bg-\[\#0D1117\],
+  .bg-\[\#0D1117\]\/90
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  background-color: #FAF8F3 !important;
+}
+
+html[data-theme="paper"] .theme-root :is(
+  .bg-\[\#141A24\],
+  .bg-\[\#0E131B\],
+  .bg-\[\#0D211B\],
+  .bg-\[\#0A1612\],
+  .bg-\[\#091512\]
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *) {
+  background-color: #E7E2D4 !important;
+}
+
+html[data-theme="paper"] .theme-root :is(
+  .bg-white\/\[0\.02\],
+  .bg-white\/\[0\.03\],
+  .bg-white\/\[0\.06\],
+  .bg-white\/10,
+  .bg-white\/12,
+  .bg-white\/15
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  background-color: rgba(12, 16, 22, 0.055) !important;
+}
+
+/* Sumi Ink Primary Typography */
+html[data-theme="paper"] .theme-root :is(
+  .text-\[\#F2F1EC\],
+  .text-\[\#F2F1EC\]\/95,
+  .text-\[\#F2F1EC\]\/90,
+  .text-\[\#F2F1EC\]\/85,
+  .text-\[\#F2F1EC\]\/80,
+  .text-\[\#F2F1EC\]\/75
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  color: #0C1016 !important;
+}
+
+/* Slate Graphite Secondary Typography */
+html[data-theme="paper"] .theme-root :is(
+  .text-\[\#8E969D\],
+  .text-\[\#8E969D\]\/80,
+  .text-\[\#8E969D\]\/70,
+  .text-\[\#8E969D\]\/65,
+  .text-\[\#8E969D\]\/60,
+  .text-\[\#8E969D\]\/50
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  color: #4A5460 !important;
+}
+
+/* Deep Archival Cero Emerald Accents (High WCAG contrast on light paper) */
+html[data-theme="paper"] .theme-root :is(
+  .text-\[\#10E5A1\],
+  .text-\[\#10E5A1\]\/90,
+  .text-\[\#10E5A1\]\/80,
+  .text-\[\#10E5A1\]\/75,
+  .text-\[\#10E5A1\]\/70
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  color: #04875E !important;
+}
+
+html[data-theme="paper"] .theme-root .bg-\[\#10E5A1\]:not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  background-color: #04875E !important;
+}
+
+/* Inverted crisp white text on solid Emerald & solid Ink buttons in Paper Mode */
+html[data-theme="paper"] .theme-root .bg-\[\#10E5A1\].text-\[\#07090B\]:not(.dark-plate *):not(#atelier .h-56 *),
+html[data-theme="paper"] .theme-root .bg-\[\#10E5A1\] .text-\[\#07090B\]:not(.dark-plate *):not(#atelier .h-56 *),
+html[data-theme="paper"] .theme-root button.text-\[\#07090B\]:not(.dark-plate *):not(#atelier .h-56 *) {
+  color: #FAF8F3 !important;
+}
+
+html[data-theme="paper"] .theme-root .bg-\[\#F2F1EC\]:not(.dark-plate *):not(#atelier .h-56 *) {
+  background-color: #0C1016 !important;
+  color: #FAF8F3 !important;
+}
+
+html[data-theme="paper"] .theme-root .bg-\[\#F2F1EC\]:hover:not(.dark-plate *):not(#atelier .h-56 *) {
+  background-color: #04875E !important;
+  border-color: #04875E !important;
+  color: #FAF8F3 !important;
+}
+
+/* Hairline Ink Borders in Paper Mode */
+html[data-theme="paper"] .theme-root :is(
+  .border-white\/8,
+  .border-white\/10,
+  .border-white\/12,
+  .border-white\/15,
+  .border-white\/20,
+  .border-white\/25
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  border-color: rgba(12, 16, 22, 0.15) !important;
+}
+
+html[data-theme="paper"] .theme-root :is(
+  .border-\[\#10E5A1\],
+  .border-\[\#10E5A1\]\/65,
+  .border-\[\#10E5A1\]\/60,
+  .border-\[\#10E5A1\]\/50,
+  .border-\[\#10E5A1\]\/40,
+  .border-\[\#10E5A1\]\/35
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  border-color: #04875E !important;
+}
+
+html[data-theme="paper"] .theme-root :is(
+  .bg-\[\#10E5A1\]\/10,
+  .bg-\[\#10E5A1\]\/12,
+  .bg-\[\#10E5A1\]\/14,
+  .bg-\[\#10E5A1\]\/15
+):not(.dark-plate):not(.dark-plate *):not(#atelier .h-56):not(#atelier .h-56 *):not([aria-label="Playable Minecraft Realm"]):not([aria-label="Playable Minecraft Realm"] *) {
+  background-color: rgba(4, 135, 94, 0.11) !important;
+}
+
+/* Remove dark drop shadow blur on light paper hotbar tooltips */
+html[data-theme="paper"] .theme-root .drop-shadow-\[0_2px_6px_rgba\(0\,0\,0\,0\.95\)\] {
+  filter: none !important;
 }

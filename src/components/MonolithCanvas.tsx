@@ -5,19 +5,25 @@ export type SculptureMode = 'voxel' | 'filament' | 'ink';
 
 interface MonolithCanvasProps {
   mode: SculptureMode;
+  theme: 'ink' | 'paper';
   onZReadout?: (zMm: number) => void;
 }
 
 const INSTANCE_COUNT = 360;
 
-export function MonolithCanvas({ mode, onZReadout }: MonolithCanvasProps) {
+export function MonolithCanvas({ mode, theme, onZReadout }: MonolithCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const modeRef = useRef<SculptureMode>(mode);
+  const themeRef = useRef<'ink' | 'paper'>(theme);
   const onZReadoutRef = useRef(onZReadout);
 
   useEffect(() => {
     modeRef.current = mode;
   }, [mode]);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     onZReadoutRef.current = onZReadout;
@@ -29,7 +35,10 @@ export function MonolithCanvas({ mode, onZReadout }: MonolithCanvasProps) {
 
     // Scene setup
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x07090b, 0.065);
+    const inkFogColor = new THREE.Color(0x07090b);
+    const paperFogColor = new THREE.Color(0xf4f1e8);
+    const fog = new THREE.FogExp2(themeRef.current === 'paper' ? 0xf4f1e8 : 0x07090b, 0.062);
+    scene.fog = fog;
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
@@ -424,6 +433,17 @@ export function MonolithCanvas({ mode, onZReadout }: MonolithCanvasProps) {
         lastZReport = elapsed;
         onZReadoutRef.current(Number((scanPhase * 220).toFixed(1)));
       }
+
+      // Smoothly adapt Three.js atmosphere between Ink (Dark) and Paper (Light) modes
+      const isPaper = themeRef.current === 'paper';
+      fog.color.lerp(isPaper ? paperFogColor : inkFogColor, 0.08);
+      ambientLight.intensity += ((isPaper ? 1.15 : 0.55) - ambientLight.intensity) * 0.08;
+      keyLight.intensity += ((isPaper ? 2.5 : 2.2) - keyLight.intensity) * 0.08;
+      coreLight.intensity += ((isPaper ? 3.2 : 5.5) - coreLight.intensity) * 0.08;
+      coreRingMat.color.lerp(new THREE.Color(isPaper ? 0x04875e : 0x10e5a1), 0.08);
+      scanRingMat.color.lerp(new THREE.Color(isPaper ? 0x04875e : 0x10e5a1), 0.08);
+      particleMat.color.lerp(new THREE.Color(isPaper ? 0x04875e : 0x10e5a1), 0.08);
+      particleMat.blending = isPaper ? THREE.NormalBlending : THREE.AdditiveBlending;
 
       // Gentle ambient dust drift
       dustParticles.rotation.y = elapsed * 0.03;

@@ -467,7 +467,7 @@ export function WorkSection() {
                 className="mc-block-frame group relative flex cursor-pointer flex-col overflow-hidden border border-white/12 bg-[#0E1217]/75 transition-colors duration-500 hover:border-[#10E5A1]/65"
               >
                 {/* Top visual plate */}
-                <div className="relative h-56 w-full overflow-hidden border-b border-white/10 bg-[#090C10]">
+                <div className="dark-plate relative h-56 w-full overflow-hidden border-b border-white/10 bg-[#090C10]">
                   <div className="manga-screentone absolute inset-0 opacity-25 transition-opacity duration-500 group-hover:opacity-45" />
                   <div className="relative z-10 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
                     <ProjectPlateVisual type={project.visualType} />
@@ -563,7 +563,7 @@ export function WorkSection() {
                 </button>
               </div>
 
-              <div className="my-6 h-48 overflow-hidden border border-white/10 bg-[#07090B]">
+              <div className="dark-plate my-6 h-48 overflow-hidden border border-white/10 bg-[#07090B]">
                 <ProjectPlateVisual type={selectedProject.visualType} />
               </div>
 

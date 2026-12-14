@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-export function CustomCursor() {
+interface CustomCursorProps {
+  theme: 'ink' | 'paper';
+}
+
+export function CustomCursor({ theme }: CustomCursorProps) {
+  const isPaper = theme === 'paper';
   const [visible, setVisible] = useState(false);
   const [hoverState, setHoverState] = useState<'default' | 'pointer' | 'view'>('default');
 
@@ -52,7 +57,11 @@ export function CustomCursor() {
       {/* Crisp emerald center dot */}
       <motion.div
         style={{ x: cursorX, y: cursorY }}
-        className="fixed -left-1 -top-1 h-2 w-2 rounded-full bg-[#10E5A1] shadow-[0_0_12px_rgba(16,229,161,0.8)]"
+        className={`fixed -left-1 -top-1 h-2 w-2 rounded-full ${
+          isPaper
+            ? 'bg-[#04875E] shadow-[0_0_10px_rgba(4,135,94,0.55)]'
+            : 'bg-[#10E5A1] shadow-[0_0_12px_rgba(16,229,161,0.8)]'
+        }`}
       />
       {/* Trailing ink/emerald ring */}
       <motion.div
@@ -63,15 +72,31 @@ export function CustomCursor() {
           marginLeft: hoverState === 'view' ? -38 : hoverState === 'pointer' ? -22 : -15,
           marginTop: hoverState === 'view' ? -38 : hoverState === 'pointer' ? -22 : -15,
           borderColor:
-            hoverState === 'default' ? 'rgba(242, 241, 236, 0.35)' : 'rgba(16, 229, 161, 0.85)',
+            hoverState === 'default'
+              ? isPaper
+                ? 'rgba(12, 16, 22, 0.35)'
+                : 'rgba(242, 241, 236, 0.35)'
+              : isPaper
+                ? 'rgba(4, 135, 94, 0.9)'
+                : 'rgba(16, 229, 161, 0.85)',
           backgroundColor:
-            hoverState === 'view' ? 'rgba(16, 229, 161, 0.12)' : 'rgba(16, 229, 161, 0)',
+            hoverState === 'view'
+              ? isPaper
+                ? 'rgba(4, 135, 94, 0.12)'
+                : 'rgba(16, 229, 161, 0.12)'
+              : 'rgba(16, 229, 161, 0)',
         }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
         className="fixed left-0 top-0 flex items-center justify-center rounded-full border backdrop-blur-[1px]"
       >
         {hoverState === 'view' && (
-          <span className="font-mono text-[9px] tracking-[0.2em] text-[#10E5A1]">OPEN</span>
+          <span
+            className={`font-mono text-[9px] tracking-[0.2em] ${
+              isPaper ? 'text-[#04875E]' : 'text-[#10E5A1]'
+            }`}
+          >
+            OPEN
+          </span>
         )}
       </motion.div>
     </div>
