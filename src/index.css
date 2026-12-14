@@ -2,6 +2,8 @@
 
 @theme {
   --font-display: "Syne", sans-serif;
+  --font-mc: "Pixelify Sans", monospace;
+  --font-pixel: "Silkscreen", monospace;
   --font-sans: "Space Grotesk", sans-serif;
   --font-serif: "Cormorant Garamond", serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -119,6 +121,57 @@ html[data-theme="paper"] .ink-grain {
 /* Subtle emerald Cero glow */
 .cero-glow {
   text-shadow: 0 0 28px rgba(16, 229, 161, 0.45);
+}
+
+/* Authentic Minecraft 3D stepped stone/obsidian title extrusion */
+.mc-title-3d {
+  font-family: "Pixelify Sans", monospace;
+  text-shadow:
+    0 2px 0 #1B232E,
+    0 4px 0 #131921,
+    0 6px 0 #0B0F15,
+    0 8px 0 rgba(16, 229, 161, 0.35),
+    0 14px 28px rgba(0, 0, 0, 0.72);
+}
+
+.mc-title-3d-sub {
+  font-family: "Pixelify Sans", monospace;
+  text-shadow:
+    0 2px 0 #1A222C,
+    0 4px 0 #10151C,
+    0 6px 0 rgba(16, 229, 161, 0.45),
+    0 12px 24px rgba(0, 0, 0, 0.65);
+}
+
+.mc-heading-3d {
+  font-family: "Pixelify Sans", monospace;
+  text-shadow:
+    0 2px 0 #161C24,
+    0 4px 0 rgba(7, 9, 11, 0.9),
+    0 5px 0 rgba(16, 229, 161, 0.25);
+}
+
+html[data-theme="paper"] .mc-title-3d {
+  text-shadow:
+    0 2px 0 #D8D2C2,
+    0 4px 0 #C4BDA9,
+    0 6px 0 #ADA58E,
+    0 8px 0 rgba(4, 135, 94, 0.28),
+    0 12px 20px rgba(12, 16, 22, 0.14);
+}
+
+html[data-theme="paper"] .mc-title-3d-sub {
+  text-shadow:
+    0 2px 0 #D8D2C2,
+    0 4px 0 #BDB6A2,
+    0 6px 0 rgba(4, 135, 94, 0.35);
+}
+
+html[data-theme="paper"] .mc-heading-3d {
+  text-shadow:
+    0 2px 0 #DFD9C9,
+    0 4px 0 #C5BEA9,
+    0 5px 0 rgba(4, 135, 94, 0.22);
 }
 
 /* Hueco-Minecraft beveled obsidian block surface */

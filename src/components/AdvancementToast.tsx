@@ -29,10 +29,10 @@ export function AdvancementToast({ toast }: AdvancementToastProps) {
               <PixelIcon name={toast.icon} className="h-6 w-6" />
             </div>
             <div className="flex flex-col">
-              <span className="font-mono text-[9px] tracking-[0.22em] text-[#10E5A1] uppercase">
+              <span className="font-pixel text-[9px] tracking-[0.14em] text-[#10E5A1] uppercase">
                 {toast.eyebrow}
               </span>
-              <span className="mt-0.5 font-display text-sm font-bold text-[#F2F1EC]">
+              <span className="mt-0.5 font-mc text-base font-bold tracking-[0.02em] text-[#F2F1EC]">
                 {toast.title}
               </span>
             </div>

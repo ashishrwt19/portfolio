@@ -41,9 +41,9 @@ export function ContactSection({ onEmailCopied }: ContactSectionProps) {
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-8"
           >
-            <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F2F1EC] sm:text-6xl md:text-7xl">
+            <h2 className="mc-heading-3d text-4xl font-bold leading-[1.05] tracking-[0.02em] text-[#F2F1EC] sm:text-6xl md:text-7xl">
               Let’s craft something{' '}
-              <span className="font-serif italic font-normal text-[#10E5A1]">
+              <span className="font-serif italic font-normal tracking-normal text-[#10E5A1] [text-shadow:none]">
                 unforgettable.
               </span>
             </h2>
@@ -98,7 +98,7 @@ export function ContactSection({ onEmailCopied }: ContactSectionProps) {
                   />
                 ))}
               </div>
-              <span className="mt-3 font-mono text-[9px] tracking-[0.26em] text-[#10E5A1]/80 uppercase">
+              <span className="mt-3 font-pixel text-[9px] tracking-[0.18em] text-[#10E5A1]/85 uppercase">
                 BEACON // ACTIVE
               </span>
             </div>

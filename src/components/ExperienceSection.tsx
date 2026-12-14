@@ -2,11 +2,16 @@ import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Award, GraduationCap } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import { MinecraftText } from './MinecraftWordmark';
 import { PixelIcon, type PixelIconName } from '../utils/minecraftIcons';
 
 const CHAPTER_ICONS: PixelIconName[] = ['lantern', 'emerald', 'crafting', 'plank'];
 
-export function ExperienceSection() {
+interface ExperienceSectionProps {
+  theme: 'ink' | 'paper';
+}
+
+export function ExperienceSection({ theme }: ExperienceSectionProps) {
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -31,8 +36,8 @@ export function ExperienceSection() {
               <span>/</span>
               <span>Advancement Tree · Career Chronicle</span>
             </div>
-            <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F2F1EC] md:text-6xl">
-              Experience Arc
+            <h2 className="mc-heading-3d text-4xl font-bold tracking-[0.02em] text-[#F2F1EC] md:text-6xl">
+              <MinecraftText text="Experience Arc" theme={theme} variant="primary" />
             </h2>
           </div>
           <p className="max-w-sm font-mono text-xs leading-relaxed text-[#8E969D]">
@@ -42,12 +47,12 @@ export function ExperienceSection() {
 
         {/* Scroll-extruded Powered Emerald Redstone Circuit Timeline */}
         <div ref={timelineRef} className="relative pl-12 md:pl-16">
-          {/* Static background circuit rail */}
-          <div className="absolute bottom-0 left-[17px] top-0 w-[2px] bg-white/12 md:left-[21px]" />
+          {/* Static background circuit rail (centered at 18px mobile / 22px desktop) */}
+          <div className="absolute bottom-0 left-[18px] top-0 w-[2px] -translate-x-1/2 bg-white/12 md:left-[22px]" />
           {/* Animated glowing Cero-Emerald circuit rail */}
           <motion.div
             style={{ scaleY: railScaleY, transformOrigin: 'top' }}
-            className="absolute bottom-0 left-[17px] top-0 w-[2px] bg-[#10E5A1] shadow-[0_0_14px_rgba(16,229,161,0.9)] md:left-[21px]"
+            className="absolute bottom-0 left-[18px] top-0 w-[2px] -translate-x-1/2 bg-[#10E5A1] shadow-[0_0_14px_rgba(16,229,161,0.9)] md:left-[22px]"
           />
 
           <div className="space-y-12">
@@ -60,9 +65,9 @@ export function ExperienceSection() {
                 transition={{ duration: 0.65, delay: idx * 0.06 }}
                 className="mc-block-frame relative grid grid-cols-1 gap-6 border border-white/10 bg-[#0E1217]/60 p-6 transition-colors duration-300 hover:border-[#10E5A1]/45 md:grid-cols-12 md:p-8"
               >
-                {/* Minecraft Advancement Node Frame on Rail */}
+                {/* Minecraft Advancement Node Frame centered dead-on the rail */}
                 <div
-                  className={`absolute -left-[48px] top-7 flex h-9 w-9 items-center justify-center border md:-left-[60px] md:h-11 md:w-11 ${
+                  className={`absolute -left-[31px] top-7 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center border md:-left-[43px] md:h-11 md:w-11 ${
                     item.isCurrent
                       ? 'border-[#10E5A1] bg-[#0A1612] shadow-[0_0_20px_rgba(16,229,161,0.55)]'
                       : 'border-white/25 bg-[#0A0E14]'
@@ -77,9 +82,9 @@ export function ExperienceSection() {
                 {/* Left Chapter & Period */}
                 <div className="flex flex-col justify-between gap-2 md:col-span-4">
                   <div>
-                    <div className="flex items-center gap-3 font-mono text-xs tracking-[0.22em]">
+                    <div className="flex items-center gap-3 font-pixel text-[11px] tracking-[0.16em]">
                       <span className="text-[#10E5A1]">{item.chapter}</span>
-                      <span className="text-[#8E969D]/50">{item.kanji}</span>
+                      <span className="font-mono text-[#8E969D]/50">{item.kanji}</span>
                     </div>
                     <div className="mt-2 font-mono text-xs tracking-[0.16em] text-[#F2F1EC]/90">
                       {item.period}

@@ -112,14 +112,14 @@ export function MinecraftHotbarNav({ onReachMaxLevel }: MinecraftHotbarNavProps)
       className="pointer-events-none fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 flex-col items-center gap-1.5 md:flex"
     >
       {/* Active / Hovered Item Tooltip + Live XP Level Row */}
-      <div className="flex w-full items-center justify-between border border-white/12 bg-[#07090B]/90 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.2em] uppercase backdrop-blur-md">
+      <div className="flex w-full items-center justify-between border border-white/12 bg-[#07090B]/90 px-2.5 py-0.5 font-pixel text-[9px] tracking-[0.12em] uppercase backdrop-blur-md">
         <div className="flex items-center gap-1.5 text-[#F2F1EC]/95">
           <span className="text-[#10E5A1]">[{activeSlot.key}]</span>
           <span>{activeSlot.label}</span>
         </div>
         <span
           title="Exploration XP Level"
-          className="font-bold tracking-[0.14em] text-[#10E5A1]"
+          className="font-bold tracking-[0.1em] text-[#10E5A1]"
         >
           LVL {String(xpLevel).padStart(2, '0')}
         </span>

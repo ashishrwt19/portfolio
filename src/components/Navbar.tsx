@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Feather, Sun, Menu, X, ArrowUpRight } from 'lucide-react';
+import { CreeperLetterA } from './MinecraftWordmark';
 import { PROFILE } from '../data/profile';
 
 export type ThemeMode = 'ink' | 'paper';
@@ -44,13 +45,18 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             className="group flex items-center gap-3 focus:outline-none"
           >
             <div className="mc-block-frame relative flex h-9 w-9 items-center justify-center border border-white/20 bg-[#0E1217] transition-colors duration-300 group-hover:border-[#10E5A1]">
-              <span className="font-display text-sm font-bold tracking-wider text-[#F2F1EC]">
-                {PROFILE.monogram}
+              <span className="inline-flex items-baseline gap-[1px] font-pixel text-sm font-bold leading-none text-[#F2F1EC]">
+                <CreeperLetterA
+                  theme={theme}
+                  variant="primary"
+                  className="inline-block h-[13px] w-[13px]"
+                />
+                <span>R</span>
               </span>
               <span className="absolute -bottom-1 -right-1 h-2 w-2 bg-[#10E5A1]" />
             </div>
             <div className="hidden flex-col sm:flex">
-              <span className="font-display text-xs font-semibold tracking-[0.2em] text-[#F2F1EC]">
+              <span className="font-pixel text-[11px] font-bold tracking-[0.14em] text-[#F2F1EC]">
                 ASHISH RAWAT
               </span>
               <span className="font-mono text-[10px] tracking-[0.22em] text-[#8E969D]">

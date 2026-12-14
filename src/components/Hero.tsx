@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, Box, Layers, Feather } from 'lucide-react';
 import { MonolithCanvas, type SculptureMode } from './MonolithCanvas';
+import { MinecraftText } from './MinecraftWordmark';
 import { PixelIcon } from '../utils/minecraftIcons';
 import { PROFILE } from '../data/profile';
 
@@ -107,17 +108,17 @@ export function Hero({ ready, theme }: HeroProps) {
       {/* Main Monumental Headline */}
       <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-6 py-12 md:px-10">
         <div className="max-w-3xl">
-          <div className="overflow-hidden">
+          <div className="overflow-hidden pb-2">
             <motion.h1
               initial={{ y: '105%' }}
               animate={ready ? { y: 0 } : {}}
               transition={{ duration: 0.85, delay: 0.15, ease: easeCurve }}
-              className="font-display text-[clamp(3.3rem,10vw,7.8rem)] font-extrabold leading-[0.88] tracking-[-0.04em] text-[#F2F1EC]"
+              className="mc-title-3d text-[clamp(3.6rem,10.5vw,8.2rem)] font-bold leading-[0.94] tracking-[0.04em] text-[#F2F1EC]"
             >
-              {PROFILE.hero.headlineTop}
+              <MinecraftText text={PROFILE.hero.headlineTop} theme={theme} variant="primary" />
             </motion.h1>
           </div>
-          <div className="overflow-hidden">
+          <div className="overflow-hidden pb-3">
             <motion.div
               initial={{ y: '105%' }}
               animate={ready ? { y: 0 } : {}}
@@ -125,15 +126,17 @@ export function Hero({ ready, theme }: HeroProps) {
               className="flex flex-wrap items-baseline gap-x-5"
             >
               <span
-                className={`bg-clip-text font-display text-[clamp(3.3rem,10vw,7.8rem)] font-extrabold leading-[0.9] tracking-[-0.04em] text-transparent ${
-                  isPaper
-                    ? 'bg-gradient-to-b from-[#0C1016] via-[#2F3946] to-[#6E7A88]'
-                    : 'bg-gradient-to-b from-[#F2F1EC] via-[#C8CDD2] to-[#5E6770]'
+                className={`mc-title-3d-sub text-[clamp(3.6rem,10.5vw,8.2rem)] font-bold leading-[0.94] tracking-[0.04em] ${
+                  isPaper ? 'text-[#26303D]' : 'text-[#D4D7DC]'
                 }`}
               >
-                {PROFILE.hero.headlineBottom}
+                <MinecraftText
+                  text={PROFILE.hero.headlineBottom}
+                  theme={theme}
+                  variant="secondary"
+                />
               </span>
-              <span className="font-mono text-xs tracking-[0.3em] text-[#10E5A1] md:text-sm">
+              <span className="font-pixel text-xs tracking-[0.2em] text-[#10E5A1] md:text-sm">
                 // 04
               </span>
             </motion.div>
@@ -214,7 +217,7 @@ export function Hero({ ready, theme }: HeroProps) {
                     />
                   )}
                   <Icon className="relative z-10 h-3.5 w-3.5" />
-                  <span className="relative z-10 font-medium">
+                  <span className="font-pixel relative z-10 text-[10px]">
                     {m.num} {m.label}
                   </span>
                 </button>

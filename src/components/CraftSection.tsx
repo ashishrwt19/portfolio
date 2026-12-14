@@ -71,7 +71,7 @@ export function CraftSection() {
               <span>/</span>
               <span>Enchanted Inventory · Polyglot Tooling</span>
             </div>
-            <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F2F1EC] md:text-6xl">
+            <h2 className="mc-heading-3d text-4xl font-bold tracking-[0.02em] text-[#F2F1EC] md:text-6xl">
               Technical Matrix
             </h2>
           </div>
@@ -93,7 +93,7 @@ export function CraftSection() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs tracking-[0.22em] text-[#10E5A1]">
+                  <span className="font-pixel text-[11px] tracking-[0.14em] text-[#10E5A1]">
                     CHEST {group.index}
                   </span>
                   <BlockSlot className="h-8 w-8 group-hover:border-[#10E5A1]/60">
@@ -114,7 +114,7 @@ export function CraftSection() {
                       className="mc-block-frame mc-enchant-glint relative flex items-center justify-between overflow-hidden border border-white/8 bg-[#070A0F]/85 px-3 py-2 font-mono text-[11px] text-[#F2F1EC]/85 transition-colors hover:border-[#10E5A1]/50 hover:text-[#F2F1EC]"
                     >
                       <span>{skill}</span>
-                      <span className="font-mono text-[10px] tracking-[0.12em] text-[#10E5A1]/80">
+                      <span className="font-pixel text-[10px] tracking-[0.08em] text-[#10E5A1]/85">
                         {ENCHANT_TIERS[sIdx % ENCHANT_TIERS.length]}
                       </span>
                     </li>
@@ -151,7 +151,7 @@ export function CraftSection() {
             <PixelIcon name="pickaxe" className="h-3.5 w-3.5" />
             <span>Interactive Ore Vein — Click blocks to mine</span>
           </div>
-          <span className="font-mono text-[10px] tracking-[0.2em] text-[#10E5A1] uppercase">
+          <span className="font-pixel text-[10px] tracking-[0.16em] text-[#10E5A1] uppercase">
             MINED: {String(totalMined).padStart(2, '0')}
           </span>
         </div>

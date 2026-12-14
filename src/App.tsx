@@ -140,7 +140,7 @@ export default function App() {
         <Hero ready={ready} theme={theme} />
         <AboutSection />
         <WorkSection />
-        <ExperienceSection />
+        <ExperienceSection theme={theme} />
         <CraftSection />
         <AtelierSection />
       </main>

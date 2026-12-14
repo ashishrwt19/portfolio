@@ -296,7 +296,7 @@ export function WorkSection() {
               <span>/</span>
               <span>Selected Production Builds</span>
             </div>
-            <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F2F1EC] md:text-6xl">
+            <h2 className="mc-heading-3d text-4xl font-bold tracking-[0.02em] text-[#F2F1EC] md:text-6xl">
               Shipped Systems
             </h2>
           </div>
@@ -339,7 +339,7 @@ export function WorkSection() {
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div className="flex items-center gap-2.5">
               <PixelIcon name="crafting" className="h-4 w-4" />
-              <span className="font-mono text-[11px] tracking-[0.22em] text-[#10E5A1] uppercase">
+              <span className="font-pixel text-[10px] tracking-[0.16em] text-[#10E5A1] uppercase">
                 CRAFTING TABLE // SYSTEM RECIPES
               </span>
             </div>

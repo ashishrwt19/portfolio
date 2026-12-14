@@ -48,7 +48,7 @@ export const PROFILE = {
   // Easily update with your live profiles
   socials: [
     { label: 'GitHub', href: 'https://github.com/ashishrwt19' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/ashishrawat' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ashish-rawat-48301b114/' },
   ],
   hero: {
     eyebrow: 'ASSOCIATE LEAD ENGINEER · MODULE PRODUCT OWNER · POLYGLOT BUILDER',

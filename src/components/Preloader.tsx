@@ -51,7 +51,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               <span className="font-mono text-xs tracking-[0.22em] text-[#8E969D]">
                 SLICING LAYER {String(Math.round(progress * 4.2)).padStart(3, '0')} / 420
               </span>
-              <span className="font-display text-4xl font-bold tracking-tight text-[#F2F1EC] md:text-5xl">
+              <span className="mc-title-3d text-4xl font-bold tracking-[0.04em] text-[#F2F1EC] md:text-5xl">
                 {String(progress).padStart(3, '0')}
                 <span className="text-[#10E5A1]">%</span>
               </span>
