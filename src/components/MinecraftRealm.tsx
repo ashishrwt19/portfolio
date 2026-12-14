@@ -429,10 +429,11 @@ export function MinecraftRealm({
     };
 
     const player = {
-      pos: new THREE.Vector3(0, 2.6, 3.2),
+      pos: new THREE.Vector3(0, 2.6, 3.6),
       vel: new THREE.Vector3(0, 0, 0),
       yaw: 0, // faces -z directly toward the Oak tree, Obsidian Portal & Shrine altar
-      pitch: -0.14,
+      pitch: -0.1,
+      fov: 82, // wide zoomed-out Minecraft first-person FOV
       onGround: false,
     };
 
@@ -561,7 +562,11 @@ export function MinecraftRealm({
     const onWheel = (e: WheelEvent) => {
       if (!fullscreen) return;
       e.preventDefault();
-      orbit.distance = Math.max(5.5, Math.min(26, orbit.distance + e.deltaY * 0.01));
+      if (cameraModeRef.current === 'walk') {
+        player.fov = Math.max(65, Math.min(105, player.fov + e.deltaY * 0.03));
+      } else {
+        orbit.distance = Math.max(5.5, Math.min(26, orbit.distance + e.deltaY * 0.01));
+      }
     };
 
     const dom = renderer.domElement;
@@ -642,6 +647,14 @@ export function MinecraftRealm({
         }
       }
 
+      // Smooth FOV transition between Orbit (55) and zoomed-out Walk (82)
+      const targetFov =
+        cameraModeRef.current === 'walk' ? player.fov : fullscreen ? 55 : 44;
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * 0.14;
+        camera.updateProjectionMatrix();
+      }
+
       // Camera Update
       if (cameraModeRef.current === 'orbit') {
         if (orbit.autoRotate) {
@@ -705,9 +718,8 @@ export function MinecraftRealm({
         }
 
         camera.position.copy(player.pos);
-        camera.rotation.order = 'YXZ';
-        camera.rotation.y = player.yaw;
-        camera.rotation.x = player.pitch;
+        // Explicitly zero Z-roll so switching from Orbit's lookAt() never tilts the horizon
+        camera.rotation.set(player.pitch, player.yaw, 0, 'YXZ');
 
         // Crosshair raycast highlight in walk mode
         const centerHit = getRaycastHit(
