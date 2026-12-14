@@ -111,13 +111,14 @@ export const PROFILE = {
         'Contributed across the .NET backend layer, building resilient APIs and business logic for multi-tenant enterprise clients.',
         'Improved UI responsiveness and maintainability across legacy and modern feature views.',
       ],
+      url: 'https://strategy.professionalgrowthsystems.com/Strategy/Login',
       visualType: 'vision',
       featured: true,
     },
     {
       id: 'actionstrategy',
       index: '03',
-      title: 'ActionStrategy.net',
+      title: 'ActionStrategy',
       subtitle: 'Executive Strategy & Execution Workbench',
       company: 'Appricus IT Solutions',
       year: '2023 — 2025',
@@ -130,7 +131,7 @@ export const PROFILE = {
         'Engineered interactive dashboard modules and reporting workflows in Angular backed by .NET services.',
         'Collaborated directly with product stakeholders to streamline complex execution workflows into clean, actionable interfaces.',
       ],
-      url: 'https://actionstrategy.net',
+      url: 'https://actionstrategy.org',
       visualType: 'actionstrategy',
       featured: true,
     },
@@ -219,7 +220,7 @@ export const PROFILE = {
       description:
         'Engineered diverse production software products across multiple languages and ecosystems — rapidly ramping across Ruby on Rails, .NET, Angular, Node.js, and React Native.',
       highlights: [
-        'Shipped production work across LinkScout.com (Ruby on Rails), Professional Growth Systems / Vision Navigation (Angular & .NET), ActionStrategy.net (Angular & .NET), and KPIFire (Angular & Node.js).',
+        'Shipped production work across LinkScout.com (Ruby on Rails), Professional Growth Systems / Vision Navigation (Angular & .NET), ActionStrategy (Angular & .NET), and KPIFire (Angular & Node.js).',
         'Contributed to KPIFire mobile application development with React Native & Expo.',
         'Gained hands-on DevOps experience supporting deployments, build pipelines, and production reliability.',
       ],
