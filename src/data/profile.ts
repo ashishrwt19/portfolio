@@ -189,6 +189,7 @@ export const PROFILE = {
         'Delivered JustWines storefront (React) and JustWines CRM (Next.js, Material UI, Tailwind).',
         'Built native Kotlin Android apps leveraging Retrofit, OkHTTP, Glide, and clean RecyclerView architectures.',
       ],
+      url: 'https://justwines.com.au/',
       visualType: 'android',
     },
   ] as ProjectItem[],
