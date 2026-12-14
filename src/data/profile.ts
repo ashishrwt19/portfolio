@@ -47,7 +47,7 @@ export const PROFILE = {
   phoneHref: 'tel:+918826002325',
   // Easily update with your live profiles
   socials: [
-    { label: 'GitHub', href: 'https://github.com/ashishrawat' },
+    { label: 'GitHub', href: 'https://github.com/ashishrwt19' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/ashishrawat' },
   ],
   hero: {
